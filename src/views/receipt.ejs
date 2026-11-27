@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postulación recibida | TRM UC</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<%- include("demo-notice") %>
+<main class="container my-48">
+  <div class="alert alert-success">
+    <h1 class="uc-h3">Postulación recibida</h1>
+    <p>Registramos la postulación con el identificador <strong><%= receipt.applicationId %></strong>.</p>
+    <% if (receipt.recommendationDeferred && receipt.allEmailsSent) { %>
+      <p>Enviamos el correo de confirmación al postulante. La solicitud de recomendación se enviará cuando confirme su cuenta.</p>
+    <% } else if (receipt.allEmailsSent) { %>
+      <p><%= receipt.confirmationRequired ? "Enviamos el correo de confirmación al postulante y la solicitud de recomendación al profesor." : "Enviamos el correo de recepción de la postulación al estudiante y la solicitud de recomendación al profesor. No necesitas activar una cuenta." %></p>
+    <% } else { %>
+      <p>La postulación quedó guardada, pero no se pudo enviar <%= receipt.missingMessages.join(" y ") %>. No vuelvas a postularte; contacta a trm@mat.uc.cl para verificar el envío.</p>
+    <% } %>
+  </div>
+  <a class="uc-btn btn-inline" href="/">Volver al inicio</a>
+</main>
+</body>
+</html>

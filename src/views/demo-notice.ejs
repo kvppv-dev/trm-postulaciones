@@ -1,0 +1,11 @@
+<% if (demoMode) { %>
+<aside class="alert alert-warning text-center mb-0" role="note">
+  Ambiente de revisión TRM: usa solo datos ficticios.
+  <% if (demoMailConfigured) { %>
+    Correo habilitado solo para el destinatario de prueba autorizado.
+  <% } else { %>
+    Correos desactivados: falta configurar SMTP o el destinatario de prueba.
+  <% } %>
+  Los registros e imágenes subidos pueden perderse al reiniciar. No es una postulación real.
+</aside>
+<% } %>

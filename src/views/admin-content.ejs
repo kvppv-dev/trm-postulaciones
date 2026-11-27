@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edición del sitio · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>.content-value { min-height: 7rem; } .preview-image { max-width: 220px; max-height: 140px; object-fit: cover; }</style>
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Edición del sitio</h1>
+  <p>Los cambios se guardan como borrador. Previsualiza antes de publicar. No edites identificadores de campos ni agregues información personal.</p>
+  <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
+  <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+  <div class="d-flex flex-wrap gap-2 mb-24">
+    <a class="uc-btn btn-inline" href="/admin/edicion-sitio/previsualizar" target="_blank" rel="noopener">Previsualizar borrador</a>
+  </div>
+  <form method="post" action="/admin/edicion-sitio" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% let section = ""; fields.forEach((field, index) => { %>
+      <% if (section !== field.section) { section = field.section; %><h2 class="uc-h4 mt-32"><%= section %></h2><% } %>
+      <section class="uc-card card-body mb-16">
+        <label class="form-label" for="content-<%= index %>"><%= field.label %></label>
+        <% if (field.key.toLowerCase().includes("image")) { %>
+          <p>Ruta publicada: <code><%= field.published %></code></p>
+          <input type="hidden" name="<%= field.key %>" value="<%= field.draft %>">
+          <img class="preview-image d-block mb-8" src="<%= field.draft %>" alt="Previsualización: <%= field.label %>" onerror="this.hidden=true">
+          <input class="form-control" id="content-<%= index %>" name="<%= field.key %>" type="file" accept=".jpg,.jpeg,.png,.webp">
+          <small class="form-text">JPG, PNG o WebP; máximo 4 MB. Subir otra imagen reemplaza la ruta del borrador.</small>
+        <% } else if (field.draft.length > 120 || field.draft.includes("\n")) { %>
+          <textarea class="form-control content-value" id="content-<%= index %>" name="<%= field.key %>" maxlength="20000"><%= field.draft %></textarea>
+        <% } else { %>
+          <input class="form-control" id="content-<%= index %>" name="<%= field.key %>" value="<%= field.draft %>" maxlength="20000">
+        <% } %>
+      </section>
+    <% }) %>
+    <button class="uc-btn btn-inline" type="submit">Guardar borrador</button>
+  </form>
+  <form class="mt-16" method="post" action="/admin/edicion-sitio/publicar">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="uc-btn btn-cta" type="submit" onclick="return confirm('¿Publicar el borrador para el sitio?')">Publicar cambios</button>
+  </form>
+</main>
+</body>
+</html>

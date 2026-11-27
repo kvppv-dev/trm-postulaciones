@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light;
+  --trm-blue: #003b71;
+  --trm-light-blue: #eaf3f8;
+  --trm-text: #333;
+}
+
+body {
+  color: var(--trm-text);
+  font-family: Arial, sans-serif;
+}
+
+.uc-navbar .container {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  padding-top: 1rem;
+}
+
+.brand {
+  align-items: center;
+  color: var(--trm-blue);
+  display: flex;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  align-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: inline-flex;
+  font-weight: 700;
+  height: 3rem;
+  justify-content: center;
+  width: 3rem;
+}
+
+.brand-faculty,
+.brand-name {
+  display: block;
+}
+
+.brand-faculty {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-name {
+  color: #555;
+}
+
+.main-nav {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  color: var(--trm-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.hero {
+  align-items: center;
+  background-color: #204263;
+  background-image: linear-gradient(90deg, rgb(0 34 68 / 78%), rgb(0 34 68 / 12%)), url("/img/slider5.jpg");
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  min-height: 28.5rem;
+}
+
+.hero-content {
+  padding-bottom: 4rem;
+  padding-top: 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  max-width: 46rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 38rem;
+}
+
+.eyebrow {
+  font-size: 0.9rem !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero .uc-btn {
+  background: #fff;
+  border-radius: 0.25rem;
+  color: var(--trm-blue);
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.2rem;
+  text-decoration: none;
+}
+
+.content-section {
+  padding-bottom: 3.5rem;
+  padding-top: 3.5rem;
+}
+
+.section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+  color: var(--trm-blue);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.heading-rule {
+  background: #f0b323;
+  display: block;
+  height: 0.25rem;
+  margin-top: 0.75rem;
+  width: 4rem;
+}
+
+.content-section > p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.method-section {
+  background: var(--trm-light-blue);
+}
+
+.audience-card {
+  background: var(--trm-blue);
+  border-radius: 0.25rem;
+  color: #fff;
+  margin-top: 2.5rem;
+  padding: 2rem;
+}
+
+.audience-card h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.site-footer {
+  background: #f5f5f5;
+  border-top: 1px solid #ddd;
+  padding: 2rem 0;
+}
+
+.footer-content {
+  align-items: start;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.footer-content p {
+  margin: 0.5rem 0 0;
+}
+
+.footer-content a {
+  color: var(--trm-blue);
+}
+
+@media (max-width: 767px) {
+  .uc-navbar .container {
+    gap: 0.75rem;
+  }
+
+  .brand-faculty {
+    font-size: 1rem;
+  }
+
+  .brand-name {
+    font-size: 0.85rem;
+  }
+
+  .menu-toggle {
+    background: transparent;
+    border: 1px solid var(--trm-blue);
+    border-radius: 0.25rem;
+    color: var(--trm-blue);
+    display: block;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .main-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 28.5rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+}

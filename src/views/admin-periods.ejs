@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Períodos · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Períodos de postulación</h1>
+  <p>Las fechas se interpretan en la zona horaria America/Santiago. El cierre aplica al final del día indicado.</p>
+  <% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+  <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+  <% periods.forEach((period) => { %>
+    <section class="uc-card card-body mb-24">
+      <h2 class="uc-h4"><%= period.label %> <small>(<%= period.id %>)</small></h2>
+      <form method="post" action="/admin/periodos" class="row g-3">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="id" value="<%= period.id %>">
+        <div class="col-md-4">
+          <label class="form-label" for="label-<%= period.id %>">Nombre del período</label>
+          <input class="form-control" id="label-<%= period.id %>" name="label" maxlength="80" value="<%= period.label %>" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="start-<%= period.id %>">Fecha de inicio</label>
+          <input class="form-control" id="start-<%= period.id %>" name="startDate" type="date" value="<%= period.startDate %>">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="end-<%= period.id %>">Fecha de término</label>
+          <input class="form-control" id="end-<%= period.id %>" name="endDate" type="date" value="<%= period.endDate %>">
+        </div>
+        <div class="col-md-2 d-flex align-items-end"><button class="uc-btn btn-inline" type="submit">Guardar</button></div>
+      </form>
+    </section>
+  <% }) %>
+  <section class="uc-card card-body">
+    <h2 class="uc-h4">Crear período</h2>
+    <form method="post" action="/admin/periodos" class="row g-3">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="col-md-3"><label class="form-label" for="new-id">Identificador</label><input class="form-control" id="new-id" name="id" maxlength="20" pattern="[A-Za-z0-9_-]+" required></div>
+      <div class="col-md-3"><label class="form-label" for="new-label">Nombre del período</label><input class="form-control" id="new-label" name="label" maxlength="80" required></div>
+      <div class="col-md-2"><label class="form-label" for="new-start">Fecha de inicio</label><input class="form-control" id="new-start" name="startDate" type="date"></div>
+      <div class="col-md-2"><label class="form-label" for="new-end">Fecha de término</label><input class="form-control" id="new-end" name="endDate" type="date"></div>
+      <div class="col-md-2 d-flex align-items-end"><button class="uc-btn btn-cta" type="submit">Crear</button></div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

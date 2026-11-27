@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería | <%= siteText("site.program") %> UC</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  .gallery-photo { height: 260px; object-fit: cover; width: 100%; }
+</style>
+</head>
+<body>
+<%- include("demo-notice") %>
+<header class="uc-header">
+  <nav class="uc-navbar">
+    <div class="container py-16 d-flex flex-wrap justify-content-between align-items-center">
+      <a href="/" class="h2 text-font--serif text-color--blue"><%= siteText("site.program") %> UC</a>
+      <ul class="uc-navbar_nav d-flex flex-wrap gap-2">
+        <li class="nav-item"><a href="/" class="uc-btn btn-inline">Inicio</a></li>
+        <li class="nav-item"><a href="/postular" class="uc-btn btn-inline">Postular</a></li>
+        <li class="nav-item"><a href="/login" class="uc-btn btn-inline">Ingresar</a></li>
+        <li class="nav-item"><a href="/contactenos" class="uc-btn btn-inline">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main class="container my-48">
+  <h1 class="uc-h2 mb-24"><%= siteText("home.galleryTitle") %></h1>
+  <div class="row g-4">
+    <% photos.forEach((photo) => { %>
+      <figure class="col-12 col-md-6 col-lg-4">
+        <img class="gallery-photo rounded" src="<%= photo.src %>" alt="Actividad TRM <%= photo.year %>">
+        <figcaption class="mt-8">Taller de Razonamiento Matemático · <%= photo.year %></figcaption>
+      </figure>
+    <% }) %>
+  </div>
+</main>
+<footer class="uc-footer">
+  <div class="container py-24">
+    <strong><%= siteText("site.footerName") %></strong>
+    <p><%= siteText("site.address") %></p>
+    <a href="mailto:<%= siteText('site.email') %>"><%= siteText("site.email") %></a>
+  </div>
+</footer>
+</body>
+</html>

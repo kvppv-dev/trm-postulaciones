@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar envío masivo · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Revisar envío masivo</h1>
+  <p>Los correos se enviarán inmediatamente solo después de confirmar. No es un envío programado.</p>
+  <% if (!plan.targets.length) { %>
+    <div class="alert alert-warning" role="status">No hay destinatarios pendientes que coincidan con los criterios elegidos.</div>
+  <% } %>
+  <section class="uc-card card-body mb-24">
+    <h2 class="uc-h4">Resumen de esta operación</h2>
+    <ul>
+      <li>Correos de agradecimiento a estudiantes: <strong><%= plan.studentCount %></strong></li>
+      <li>Solicitudes de recomendación a profesores: <strong><%= plan.teacherCount %></strong></li>
+      <% if (plan.omittedByLimit) { %>
+        <li>Correos que quedan fuera del límite de <%= plan.mailLimit %>: <strong><%= plan.omittedByLimit %></strong>. Se pueden preparar en otra operación.</li>
+      <% } %>
+    </ul>
+    <p>Se pueden marcar hasta 200 registros; con estudiantes y profesores seleccionados, pueden enviarse hasta 400 correos en esta operación.</p>
+    <p>Se usarán las plantillas vigentes del sitio. El enlace de cada profesor es único y se invalidará cualquier enlace anterior de esa postulación.</p>
+  </section>
+  <% if (plan.targets.length) { %>
+    <section class="uc-card card-body mb-24">
+      <h2 class="uc-h4">Destinatarios a revisar</h2>
+      <div class="table-wrap" role="region" aria-label="Destinatarios del envío" tabindex="0">
+        <table class="uc-table">
+          <thead><tr><th>Tipo</th><th>Destinatario</th><th>Correo</th></tr></thead>
+          <tbody>
+          <% plan.targets.forEach((target) => { %>
+            <% if (target.student) { %><tr><td>Estudiante</td><td><%= target.studentRecipient.name %></td><td><%= target.studentRecipient.email %></td></tr><% } %>
+            <% if (target.teacher) { %><tr><td>Profesor</td><td><%= target.teacherRecipient.name %></td><td><%= target.teacherRecipient.email %></td></tr><% } %>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% } %>
+  <div class="d-flex flex-wrap gap-2">
+    <% if (plan.targets.length) { %>
+      <form method="post" action="/admin/correos/enviar">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="planId" value="<%= plan.planId %>">
+        <button class="admin-import-button" type="submit">Confirmar y enviar ahora</button>
+      </form>
+    <% } %>
+    <a class="uc-btn btn-inline" href="<%= plan.source === 'selected' ? '/admin/seleccionados' : `/admin?period=${encodeURIComponent(plan.periodId)}` %>">Cancelar y volver</a>
+  </div>
+</main>
+</body>
+</html>

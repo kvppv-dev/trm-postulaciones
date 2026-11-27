@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Formulario de postulación al Taller de Razonamiento Matemático UC">
+<title>Postular | <%= siteText("site.program") %>:: <%= siteText("site.faculty") %> UC</title>
+<link rel="icon" type="image/png" href="https://web-uc-prod.s3.amazonaws.com/uc-cl/dist/images/favicon.png">
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/themes/css/jquery-ui.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link rel="stylesheet" href="/css/postular.css">
+</head>
+<body>
+<%- include("demo-notice") %>
+<header class="uc-header">
+  <div id="uc-global-topbar"></div>
+  <nav class="uc-navbar">
+    <div class="container d-none d-lg-block">
+      <div class="row align-items-center">
+        <div class="col-lg-3 col-xl-2">
+          <img src="https://kit-digital-uc-desa.s3.amazonaws.com/img/logo-uc-azul.svg" alt="Pontificia Universidad Católica de Chile" class="img-fluid">
+        </div>
+        <div class="col-lg-8 col-xl-9 pl-60">
+          <div class="h2 text-font--serif text-color--blue mt-24"><%= siteText("site.faculty") %></div>
+          <div class="text-color--gray p-size--lg"><%= siteText("site.program") %></div>
+        </div>
+      </div>
+      <ul class="uc-navbar_nav">
+        <li class="nav-item"><a href="/" class="uc-btn btn-inline">Inicio</a></li>
+        <li class="nav-item"><a href="/postular" class="uc-btn btn-inline" aria-current="page">Postular</a></li>
+        <li class="nav-item"><a href="/login" class="uc-btn btn-inline">Ingresar</a></li>
+        <li class="nav-item"><a href="/contactenos" class="uc-btn btn-inline">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="uc-navbar_mobile navbar_mobile-slide d-block d-lg-none">
+      <div class="uc-navbar_mobile-bar navbar-brand">
+        <div class="uc-navbar_mobile-logo navbar-light">
+          <div class="h2 text-font--serif text-color--blue"><%= siteText("site.program") %></div>
+        </div>
+        <button type="button" class="uc-navbar_mobile-button" aria-label="Abrir menú">
+          <span class="uc-icon"></span>
+        </button>
+      </div>
+      <div class="uc-navbar_mobile-content">
+        <ul class="uc-navbar_mobile-list">
+          <li class="list-item"><a href="/">Inicio</a></li>
+          <li class="list-item"><a href="/postular">Postular</a></li>
+          <li class="list-item"><a href="/login">Ingresar</a></li>
+          <li class="list-item"><a href="/contactenos">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container application-page my-48">
+  <div class="heading-container">
+    <h1 class="uc-h3 mb-32"><%= siteText("application.title") %></h1>
+    <span class="uc-heading-decoration"></span>
+  </div>
+  <p><%= siteText("application.formInstructions") %></p>
+
+  <% if (Object.keys(errors).length) { %>
+    <div class="alert alert-danger" role="alert">
+      <strong>Revisa estos datos:</strong>
+      <ul class="mb-0"><% Object.values(errors).forEach((error) => { %><li><%= error %></li><% }) %></ul>
+    </div>
+  <% } %>
+  <form action="/postular" method="post" id="application-form" class="card-body">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="row">
+      <div class="col-md-6 mb-24">
+        <div class="uc-form-group">
+          <label class="uc-label-help" for="periodo"><%= siteText("application.periodLabel") %></label>
+          <select id="periodo" name="periodo" class="uc-input-style" required>
+            <option value="" disabled <%= values.periodo || periodId ? "" : "selected" %>><%= siteText("application.periodPlaceholder") %></option>
+            <% periods.forEach((period) => { %>
+              <option value="<%= period.id %>" <%= (values.periodo || periodId) === period.id ? "selected" : "" %> <%= openPeriodIds.includes(period.id) ? "" : "disabled" %>><%= period.label %></option>
+            <% }) %>
+          </select>
+          <% if (periodClosed) { %><div class="alert alert-info mt-8" role="status"><%= closedMessage %></div><% } %>
+          <% if (errors.periodo) { %><div class="text-danger mt-8" role="alert"><%= errors.periodo %></div><% } %>
+        </div>
+      </div>
+      <div class="col-md-6 mb-24">
+        <div class="uc-form-group">
+          <label class="uc-label-help" for="genero"><%= siteText("application.genderLabel") %></label>
+          <select id="genero" name="genero" class="uc-input-style" required>
+            <option value="" disabled <%= values.genero ? "" : "selected" %>><%= siteText("application.genderPlaceholder") %></option>
+            <option value="H" <%= values.genero === "H" ? "selected" : "" %>><%= siteText("application.gender.male") %></option>
+            <option value="M" <%= values.genero === "M" ? "selected" : "" %>><%= siteText("application.gender.female") %></option>
+            <option value="I" <%= values.genero === "I" ? "selected" : "" %>><%= siteText("application.gender.noAnswer") %></option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="rut"><%= siteText("application.rutLabel") %> <strong class="formRequired">(*)</strong></label>
+          <input type="text" value="<%= values.rut || "" %>" maxlength="12" name="rut" id="rut" class="uc-input-style col-sm-6" inputmode="numeric" autocomplete="off" required>
+          <small class="form-text text-muted"><%= siteText("application.rutHelp") %></small>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="nombre"><%= siteText("application.nameLabel") %> <strong class="formRequired">(*)</strong></label>
+          <input type="text" value="<%= values.nombre || "" %>" maxlength="100" name="nombre" id="nombre" class="uc-input-style" required>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="apepat"><%= siteText("application.fatherSurnameLabel") %> <strong class="formRequired">(*)</strong></label>
+          <input type="text" value="<%= values.apepat || "" %>" maxlength="100" name="apepat" id="apepat" class="uc-input-style" required>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="apemat"><%= siteText("application.motherSurnameLabel") %></label>
+          <input type="text" value="<%= values.apemat || "" %>" maxlength="100" name="apemat" id="apemat" class="uc-input-style">
+        </div>
+      </div>
+      <div class="col-12 mb-8"><strong class="formRequired"><%= siteText("application.birthDateLabel") %></strong></div>
+      <div class="col-lg-3 col-md-3 mb-24">
+        <label class="visually-hidden" for="dianac">Día</label>
+        <select id="dianac" name="dianac" class="form-control" required>
+          <option value="" disabled <%= values.dianac ? "" : "selected" %>>Día</option>
+          <% for (let day = 1; day <= 31; day += 1) { %>
+            <option value="<%= day %>" <%= values.dianac === String(day) ? "selected" : "" %>><%= String(day).padStart(2, "0") %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="col-lg-5 col-md-5 mb-24">
+        <label class="visually-hidden" for="mesnac">Mes</label>
+        <select id="mesnac" name="mesnac" class="form-control" required>
+          <option value="" disabled <%= values.mesnac ? "" : "selected" %>>Mes</option>
+          <% months.forEach((month, index) => { %>
+            <option value="<%= index + 1 %>" <%= values.mesnac === String(index + 1) ? "selected" : "" %>><%= month %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-lg-3 col-md-3 mb-24">
+        <label class="visually-hidden" for="anonac">Año</label>
+        <select id="anonac" name="anonac" class="form-control" required>
+          <option value="" disabled <%= values.anonac ? "" : "selected" %>>Año</option>
+          <% for (let year = 2014; year >= 1927; year -= 1) { %>
+            <option value="<%= year %>" <%= values.anonac === String(year) ? "selected" : "" %>><%= year %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="email"><%= siteText("application.emailLabel") %></label>
+          <input type="email" value="<%= values.email || "" %>" maxlength="50" name="email" id="email" class="uc-input-style" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="re-email"><%= siteText("application.emailConfirmLabel") %></label>
+          <input type="email" value="<%= values["re-email"] || "" %>" maxlength="50" name="re-email" id="re-email" class="uc-input-style" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="contrasena"><%= siteText("application.passwordLabel") %></label>
+          <input type="password" maxlength="50" name="contrasena" id="contrasena" class="uc-input-style" autocomplete="new-password" required>
+        </div>
+      </div>
+      <hr class="uc-hr">
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="establecimiento_"><%= siteText("application.schoolLabel") %></label>
+          <input type="text" value="<%= values.establecimiento_ || "" %>" maxlength="100" name="establecimiento_" id="establecimiento_" class="uc-input-style" autocomplete="off" required>
+          <p class="p-size--sm"><%= siteText("application.schoolHelp") %></p>
+          <input type="hidden" name="establecimiento" id="establecimiento" value="<%= values.establecimiento || "" %>">
+        </div>
+      </div>
+      <div class="col-md-12 my-24">
+        <div class="uc-form-group">
+          <label class="uc-label-help" for="curso"><%= siteText("application.courseLabel") %></label>
+          <select name="curso" id="curso" class="uc-input-style" required>
+            <option value="" disabled <%= values.curso ? "" : "selected" %>><%= siteText("application.coursePlaceholder") %></option>
+            <option value="1" <%= values.curso === "1" ? "selected" : "" %>><%= siteText("application.course.1") %></option>
+            <option value="2" <%= values.curso === "2" ? "selected" : "" %>><%= siteText("application.course.2") %></option>
+            <option value="3" <%= values.curso === "3" ? "selected" : "" %>><%= siteText("application.course.3") %></option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 my-24">
+        <div class="uc-form-group">
+          <label for="promedio"><%= siteText("application.averageLabel") %></label>
+          <input type="number" value="<%= values.promedio || "" %>" name="promedio" id="promedio" min="0" step="any" class="uc-input-style average-input" required>
+        </div>
+      </div>
+      <div class="col-md-12 my-24">
+        <div class="uc-form-group">
+          <label for="carta"><%= siteText("application.motivationLabel") %></label>
+          <p class="p-size--sm"><%= siteText("application.motivationHelp") %></p>
+          <textarea name="carta" id="carta" class="form-control" rows="5" maxlength="600" required><%= values.carta || "" %></textarea>
+        </div>
+      </div>
+      <p><%= siteText("application.teacherNotice") %></p>
+      <div class="col-md-12 my-24">
+        <div class="uc-form-group">
+          <label for="nombre_profesor"><%= siteText("application.teacherNameLabel") %></label>
+          <input type="text" name="nombre_profesor" id="nombre_profesor" value="<%= values.nombre_profesor || "" %>" class="form-control" required>
+        </div>
+      </div>
+      <div class="col-md-12 my-24">
+        <div class="uc-form-group">
+          <label for="email_profesor"><%= siteText("application.teacherEmailLabel") %></label>
+          <input type="email" name="email_profesor" id="email_profesor" value="<%= values.email_profesor || "" %>" class="form-control" maxlength="50" required>
+        </div>
+      </div>
+      <div class="col-md-12 mb-24">
+        <div class="uc-form-group">
+          <label for="re-email_profesor"><%= siteText("application.teacherEmailConfirmLabel") %></label>
+          <input type="email" value="<%= values["re-email_profesor"] || "" %>" maxlength="50" name="re-email_profesor" id="re-email_profesor" class="uc-input-style" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="col-md-12 mb-16">
+        <div class="consent-box">
+          <p><%= siteText("application.consentOne") %></p>
+        </div>
+      </div>
+      <div class="col-md-12 mb-16">
+        <div class="consent-box">
+          <% siteText("application.consentTwo").split(/\n\n+/).forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+        </div>
+      </div>
+      <div class="col-md-12 mb-16">
+        <div class="uc-form-check">
+          <input id="privacy" name="privacy" type="checkbox" value="true" <%= values.privacy === "true" ? "checked" : "" %> required>
+          <label for="privacy" class="mb-0 col-12 col-lg-10"><%= siteText("application.privacyLabel").split("Política de Privacidad UC")[0] %><a href="<%= siteText("application.privacyUrl") %>" target="_blank" rel="noopener noreferrer">Política de Privacidad UC</a><%= siteText("application.privacyLabel").split("Política de Privacidad UC")[1] || "" %></label>
+        </div>
+      </div>
+      <% if (siteKey) { %>
+      <div class="col-md-12">
+        <div class="g-recaptcha mb-4" data-sitekey="<%= siteKey %>"></div>
+        <% if (errors.captcha) { %><span class="validation-message"><%= errors.captcha %></span><% } %>
+      </div>
+      <% } %>
+      <div class="col-md-12 d-flex justify-content-center mt-24">
+        <button type="submit" class="uc-btn btn-cta submit-button" <%= openPeriodIds.length ? "" : "disabled" %>>Registrarme</button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer class="uc-footer">
+  <div class="container pb-80">
+    <div class="row align-items-center justify-content-between">
+      <div class="col-lg-4 mb-32">
+        <p class="uc-subtitle subtitle-extended color-white mt-32"><%= siteText("site.footerName") %></p>
+      </div>
+      <div class="col-lg-4 text-left text-lg-right">
+        <div class="uc-subtitle color-white mb-16">TRM</div>
+        <div class="mb-16"><%= siteText("site.address") %></div>
+        <div class="mb-16"><i class="uc-icon">mail</i> <%= siteText("site.email") %></div>
+        <ul class="uc-footer_social">
+          <li><a href="<%= siteText("site.facebook") %>" aria-label="Facebook"><img src="https://kit-digital-uc-prod.s3.amazonaws.com/assets/social-icon-facebook.svg" alt="Facebook"></a></li>
+          <li><a href="<%= siteText("site.instagram") %>" aria-label="Instagram"><img src="https://kit-digital-uc-prod.s3.amazonaws.com/assets/social-icon-instagram.svg" alt="Instagram"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div id="uc-global-footer"></div>
+</footer>
+<script src="/themes/js/jquery-3.7.1.min.js" defer></script>
+<script src="/themes/js/jquery-ui.min.js" defer></script>
+<script src="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/js/uc-kitdigital.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" defer></script>
+<% if (siteKey) { %><script src="https://www.google.com/recaptcha/api.js" async defer></script><% } %>
+<script src="/js/postular.js" defer></script>
+</body>
+</html>

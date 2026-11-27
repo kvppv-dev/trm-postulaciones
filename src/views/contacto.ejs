@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= siteText("contact.title") %> | <%= siteText("site.program") %> UC</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<%- include("demo-notice") %>
+<header class="uc-header">
+  <nav class="uc-navbar">
+    <div class="container py-16 d-flex flex-wrap justify-content-between align-items-center">
+      <a href="/" class="h2 text-font--serif text-color--blue"><%= siteText("site.program") %> UC</a>
+      <ul class="uc-navbar_nav d-flex flex-wrap gap-2">
+        <li class="nav-item"><a href="/" class="uc-btn btn-inline">Inicio</a></li>
+        <li class="nav-item"><a href="/postular" class="uc-btn btn-inline">Postular</a></li>
+        <li class="nav-item"><a href="/login" class="uc-btn btn-inline">Ingresar</a></li>
+        <li class="nav-item"><a href="/contactenos" class="uc-btn btn-inline" aria-current="page">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main class="container my-48" style="max-width:800px">
+  <h1 class="uc-h2 mb-16"><%= siteText("contact.title") %></h1>
+  <p><%= siteText("contact.intro") %></p>
+  <% if (errors.form) { %><div class="alert alert-danger" role="alert"><%= errors.form %></div><% } %>
+  <form method="post" action="/contactenos" autocomplete="off">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="mb-16">
+      <label class="form-label" for="name"><%= siteText("contact.nameLabel") %></label>
+      <input class="uc-input-style" id="name" name="name" type="text" maxlength="100" value="<%= values.name || '' %>" required>
+      <% if (errors.name) { %><div class="text-danger"><%= errors.name %></div><% } %>
+    </div>
+    <div class="mb-16">
+      <label class="form-label" for="lastname"><%= siteText("contact.lastnameLabel") %></label>
+      <input class="uc-input-style" id="lastname" name="lastname" type="text" maxlength="100" value="<%= values.lastname || '' %>" required>
+      <% if (errors.lastname) { %><div class="text-danger"><%= errors.lastname %></div><% } %>
+    </div>
+    <div class="mb-16">
+      <label class="form-label" for="email"><%= siteText("contact.emailLabel") %></label>
+      <input class="uc-input-style" id="email" name="email" type="email" maxlength="50" value="<%= values.email || '' %>" required>
+      <% if (errors.email) { %><div class="text-danger"><%= errors.email %></div><% } %>
+    </div>
+    <div class="mb-16">
+      <label class="form-label" for="phone"><%= siteText("contact.phoneLabel") %></label>
+      <input class="uc-input-style" id="phone" name="phone" type="tel" maxlength="40" value="<%= values.phone || '' %>">
+      <% if (errors.phone) { %><div class="text-danger"><%= errors.phone %></div><% } %>
+    </div>
+    <div class="mb-16">
+      <label class="form-label" for="message"><%= siteText("contact.messageLabel") %></label>
+      <textarea class="uc-input-style" id="message" name="message" rows="4" maxlength="2000" required><%= values.message || '' %></textarea>
+      <% if (errors.message) { %><div class="text-danger"><%= errors.message %></div><% } %>
+    </div>
+    <% if (siteKey) { %>
+      <div class="g-recaptcha mb-16" data-sitekey="<%= siteKey %>"></div>
+    <% } %>
+    <% if (errors.captcha) { %><div class="alert alert-danger" role="alert"><%= errors.captcha %></div><% } %>
+    <button class="uc-btn btn-cta" type="submit"><%= siteText("contact.submitLabel") %></button>
+  </form>
+</main>
+<footer class="uc-footer">
+  <div class="container py-24">
+    <strong><%= siteText("site.footerName") %></strong>
+    <p><%= siteText("site.address") %></p>
+    <a href="mailto:<%= siteText('site.email') %>"><%= siteText("site.email") %></a>
+  </div>
+</footer>
+<% if (siteKey) { %><script src="https://www.google.com/recaptcha/api.js" async defer></script><% } %>
+</body>
+</html>

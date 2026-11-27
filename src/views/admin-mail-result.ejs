@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultado del envío · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Resultado del envío masivo</h1>
+  <% if (result.error) { %><div class="alert alert-danger" role="alert"><%= result.error %></div><% } %>
+  <section class="uc-card card-body mb-24">
+    <ul>
+      <li>Correos de estudiantes enviados: <strong><%= result.studentsSent %></strong></li>
+      <li>Solicitudes a profesores enviadas: <strong><%= result.teachersSent %></strong></li>
+      <li>Correos de estudiantes con error: <strong><%= result.studentsFailed %></strong></li>
+      <li>Solicitudes a profesores con error: <strong><%= result.teachersFailed %></strong></li>
+      <li>Destinatarios omitidos porque ya no cumplían el criterio: <strong><%= result.skipped %></strong></li>
+      <% if (result.omittedByLimit) { %><li>Correos pendientes para otra operación (límite de <%= result.mailLimit %>): <strong><%= result.omittedByLimit %></strong></li><% } %>
+    </ul>
+    <p>Los estados se actualizaron en el listado. Revisa los errores antes de volver a preparar un envío para evitar duplicados.</p>
+  </section>
+  <a class="uc-btn btn-cta" href="/admin">Volver a postulaciones</a>
+  <a class="uc-btn btn-inline" href="/admin/seleccionados">Ir a seleccionados</a>
+</main>
+</body>
+</html>

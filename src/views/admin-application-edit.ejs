@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar ficha · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Editar ficha <%= application.id %></h1>
+  <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+  <form method="post" action="/admin/postulaciones/<%= encodeURIComponent(application.id) %>/editar">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% [["nombre","Nombre"],["apepat","Apellido paterno"],["apemat","Apellido materno"],["email","Correo del postulante"],["nombre_profesor","Nombre del profesor"],["email_profesor","Correo del profesor"]].forEach(([key,label]) => { %>
+      <div class="mb-16">
+        <label class="form-label" for="<%= key %>"><%= label %></label>
+        <input class="form-control" id="<%= key %>" name="<%= key %>" value="<%= application[key] || '' %>" maxlength="<%= key.includes('email') ? 50 : 100 %>" <%= ["nombre","apepat","email","nombre_profesor","email_profesor"].includes(key) ? "required" : "" %>>
+      </div>
+    <% }) %>
+    <button class="uc-btn btn-cta" type="submit">Guardar cambios</button>
+    <a class="uc-btn btn-inline" href="/admin/postulaciones/<%= encodeURIComponent(application.id) %>">Cancelar</a>
+  </form>
+</main>
+</body>
+</html>

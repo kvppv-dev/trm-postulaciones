@@ -1,0 +1,97 @@
+.application-page {
+  max-width: 960px;
+  min-height: 60vh;
+}
+
+.application-page h1 {
+  color: #003b71;
+}
+
+.application-page .uc-form-group label,
+.application-page .formRequired,
+.application-page .formRequired strong {
+  font-weight: 600;
+}
+
+.application-page input.uc-input-style,
+.application-page select.uc-input-style,
+.application-page textarea.form-control,
+.application-page select.form-control {
+  margin-top: 0.4rem;
+  max-width: 100%;
+}
+
+.application-page textarea.form-control {
+  min-height: 8rem;
+}
+
+.application-page .average-input {
+  width: 10rem;
+}
+
+.consent-box {
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+.consent-box p:last-child {
+  margin-bottom: 0;
+}
+
+.captcha-notice {
+  background: #f5f7f8;
+  border: 1px solid #d5dce1;
+  border-radius: 4px;
+  color: #4a5660;
+  max-width: 304px;
+  padding: 1rem;
+}
+
+.submit-button {
+  min-width: 307px;
+}
+
+.question-fieldset {
+  border: 0;
+  border-bottom: 1px solid #eaeaea;
+  padding: 0 0 1.5rem;
+}
+
+.question-fieldset legend {
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.scale-options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.scale-options label {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.recommendation-instructions {
+  background: #f5f7f8;
+  border-left: 4px solid #003b71;
+  line-height: 1.6;
+  padding: 1rem;
+}
+
+.ui-autocomplete {
+  max-height: 18rem;
+  overflow-y: auto;
+  z-index: 1060;
+}
+
+.validation-message {
+  color: #a12622;
+  display: block;
+  margin-top: 0.35rem;
+}

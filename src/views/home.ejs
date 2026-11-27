@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-type" content="text/html; X-Content-Type-Options=nosniff"/>
+<meta name="robots" content="index, follow" />
+<title><%= siteText("site.program") %>:: <%= siteText("site.faculty") %> UC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="<%= siteText("site.program") %>:: <%= siteText("site.faculty") %> UC"/>
+<meta name="author" content="TRM">
+<link rel="icon" type="image/png" href="https://web-uc-prod.s3.amazonaws.com/uc-cl/dist/images/favicon.png"/>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<link rel="stylesheet" href="/themes/css/jquery-ui.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<script src="/themes/js/jquery-3.7.1.min.js">
+</script>
+<script src="/themes/js/jquery-ui.min.js">
+</script>
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="/theme/js/html5shiv.js">
+</script>
+<script src="/theme/js/respond.min.js">
+</script>
+<![endif]-->
+</head>
+<body>
+<header class="uc-header">
+<div id="uc-global-topbar">
+</div>
+<nav class="uc-navbar">
+<!-- Menú para versión Escritorio -->
+<div class="container d-none d-lg-block">
+<div class="row align-items-center">
+<div class="col-lg-3 col-xl-2">
+<img src="https://kit-digital-uc-desa.s3.amazonaws.com/img/logo-uc-azul.svg" alt="Pontificia Universidad Católica de Chile" class="img-fluid">
+</div>
+<div class="col-lg-8 col-xl-9 pl-60">
+<div class="h2 text-font--serif text-color--blue mt-24"><%= siteText("site.faculty") %> </div>
+<div class="text-color--gray p-size--lg"><%= siteText("site.program") %></div>
+</div>
+</div>
+<ul class="uc-navbar_nav" style="position: relative; z-index: 99;">
+<li class="nav-item ">
+<a href="/" class="uc-btn btn-inline">Inicio </a>
+</li>
+<li class="nav-item ">
+<a href="/postular" class="uc-btn btn-inline">Postular</a>
+</li>
+<li class="nav-item ">
+<a href="/login" class="uc-btn btn-inline">Ingresar</a>
+</li>
+<li class="nav-item ">
+<a href="/contactenos" class="uc-btn btn-inline">Contacto</a>
+</li>
+</ul>
+</div>
+<!-- Menú para versión Móvil -->
+<div class="uc-navbar_mobile navbar_mobile-slide d-block d-lg-none">
+<div class="uc-navbar_mobile-bar navbar-brand">
+<div class="uc-navbar_mobile-logo navbar-light">
+<div class="h2 text-font--serif text-color--blue"><%= siteText("site.program") %></div>
+</div>
+<button type="button" class="uc-navbar_mobile-button" aria-label="Abrir menú">
+<span class="uc-icon">
+</span>
+</button>
+</div>
+<div class="uc-navbar_mobile-content">
+<ul class="uc-navbar_mobile-list">
+<li class="list-item">
+<a href="/postular">Postular</a>
+</li>
+<li class="list-item">
+<a href="/login">ingresar</a>
+</li>
+<li class="list-item">
+<a href="/contactenos">Contacto</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+</header>
+<div class="d-none d-sm-block" style="position: relative; height: auto">
+<img class="img-fluid" src="<%= siteText("home.heroImage") %>" alt="Escuela predoctoral" style="object-fit: cover;object-position: center left;width: 100%;height: 456px;" />
+<div class="image-top-overlay">
+</div>
+</div>
+<div class="d-block d-sm-none" style="position: relative; height: 456px;">
+<img class="img-fluid" src="<%= siteText("home.heroImage") %>" alt="Escuela predoctoral" style="object-fit: cover;object-position: center left;width: 100%;height: 73%" />
+<div class="image-top-overlay">
+</div>
+</div>
+<div class="container my-48">
+<div class="heading-container">
+<h2 class="uc-h3 mb-32"><%= siteText("home.aboutTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+<div class="row my-32">
+<div class="col-md-12 order-2 order-md-1">
+<% siteText("home.aboutText").split(/\n\n+/).forEach((paragraph) => { %><p><%= paragraph %></p><% }) %>
+</div>
+</div>
+<div class="heading-container">
+<h2 class="uc-h3 my-48"><%= siteText("home.methodTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+<div class="row my-32">
+<div class="col-md-12 order-2 order-md-1">
+<p><%= siteText("home.methodText") %></p>
+</div>
+</div>
+<div class="uc-card card-bg--blue my-60">
+<div class="uc-card_body--lg color-white">
+<h2 class="uc-h3 mb-8"><%= siteText("home.audience") %></h2>
+</div>
+</div>
+<div class="heading-container">
+<h2 class="uc-h3 my-32"><%= siteText("home.stepsTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+<div class="row my-32">
+<div class="col-md-12 order-2 order-md-1">
+<p><%= siteText("home.stepsIntro") %></p>
+<div class="uc-steps my-60">
+<div class="uc-step">
+<div class="uc-step_head">
+<div class="uc-step_line">
+</div>
+<!-- el nº de paso se asigna automáticamente con counter(step) en steps.scss -->
+<div class="uc-step_count">
+</div>
+</div>
+<div class="uc-step_info">
+<div class="p-size--sm text-weight--bold"><%= siteText("home.step.1.title") %></div>
+<div class="d-none d-md-block p-size--sm text-color--gray"><%= siteText("home.step.1.text") %></div>
+</div>
+</div>
+<div class="uc-step">
+<div class="uc-step_head">
+<div class="uc-step_line">
+</div>
+<div class="uc-step_count">
+</div>
+</div>
+<div class="uc-step_info">
+<div class="p-size--sm text-weight--bold"><%= siteText("home.step.2.title") %></div>
+<div class="d-none d-md-block p-size--sm text-color--gray"><%= siteText("home.step.2.text") %></div>
+</div>
+</div>
+<div class="uc-step">
+<div class="uc-step_head">
+<div class="uc-step_line">
+</div>
+<div class="uc-step_count">
+</div>
+</div>
+<div class="uc-step_info">
+<div class="p-size--sm text-weight--bold"><%= siteText("home.step.3.title") %></div>
+<div class="d-none d-md-block p-size--sm text-color--gray"><%= siteText("home.step.3.text") %></div>
+</div>
+</div>
+<div class="uc-step">
+<div class="uc-step_head">
+<div class="uc-step_line">
+</div>
+<div class="uc-step_count">
+</div>
+</div>
+<div class="uc-step_info">
+<div class="p-size--sm text-weight--bold"><%= siteText("home.step.4.title") %></div>
+<div class="d-none d-md-block p-size--sm text-color--gray"><%= siteText("home.step.4.text") %></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="uc-card card-bg--blue">
+<div class="uc-card_body--lg color-white">
+<p class="text-center"><%= siteText("home.scheduleTitle") %></p>
+<table class="uc-table-secondary">
+<thead>
+<tr>
+<th><%= siteText("home.schedule.courseHeader") %></th>
+<th><%= siteText("home.schedule.dayHeader") %></th>
+<th><%= siteText("home.schedule.timeHeader") %></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong><%= siteText("home.schedule.course1") %></strong>
+</td>
+<td><%= siteText("home.schedule.day1") %></td>
+<td>
+<strong><%= siteText("home.schedule.time1") %></strong>
+</td>
+</tr>
+<tr>
+<td>
+<strong><%= siteText("home.schedule.course2") %></strong>
+</td>
+<td><%= siteText("home.schedule.day2") %></td>
+<td>
+<strong><%= siteText("home.schedule.time2") %></strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="container my-48">
+<div class="heading-container">
+<h2 class="uc-h3 mb-8"><%= siteText("home.teachersTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+<div class="containder-fluid my-8">
+<div class="uc-carousel-cards" data-carousel="uc-carousel-cards_content" data-type="cards" data-items="1" data-sm-items="1" data-slideby="1" data-loop="false" data-controls="true" data-speed="500" data-autoplay-text="true" data-prev-button=".carousel-controls .prev" data-next-button=".carousel-controls .next" data-counter="true" data-track="true" >
+<!-- los atributos data-carousel, data-prev-button y data-next-button deben ser clases únicas (seguidas de .prev/.next en el caso de los controles), si se repiten en el DOM puede ocasionar errores cuando hay mas de un carousel-->
+<div class="uc-carousel-cards_content">
+<div class="item">
+<div class="uc-image-quote image-left">
+<div class="row align-items-center">
+<div class="col-md-6 order-first">
+<div class="uc-image-quote_image">
+<img src="/themes/team/patricio_santibanez.jpg?v=2" alt="patricio" draggable="false" />
+</div>
+</div>
+<div class="col-md-6">
+<div class="uc-card">
+<div class="uc-card_body--lg ">
+<p class="my-16"> Profesor y Licenciado en Matemática de la UC, Magíster y estudiante de doctorado en Didáctica de la Matemática de la PUCV. Desde 2013 es parte del equipo de profesores del TRM. De todo lo que se hace en TRM, lo que más le gusta son los problemas de técnicas de conteo. Disfruta con las clases del taller, porque TODOS deben pensar, trabajando en un clima de respeto y colaboración. Manifiesta que siempre aprende algo nuevo junto a los alumnos, porque no hay una única forma de abordar los problemas matemáticos que trabajan y de la discusión de ellos todos ganan. </p>
+<p class="no-margin">
+<strong>Patricio Santibáñez</strong>
+</p>
+<p class="gray no-margin">
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-image-quote image-left">
+<div class="row align-items-center">
+<div class="col-md-6 order-first">
+<div class="uc-image-quote_image">
+<img src="/themes/team/ma_ignacia.jpg" alt="Ignacia" draggable="false" />
+</div>
+</div>
+<div class="col-md-6">
+<div class="uc-card">
+<div class="uc-card_body--lg ">
+<p class="my-16"> Profesora egresada de Pedagogía en Enseñanza Media con mención en Matemáticas de la UC. Desde el 2019 que comenzó a ser parte de los proyectos escolares de la facultad, comenzando como profesora en el Entrenamiento Femenino. El año 2020 se incorpora al equipo TRM. Lo que más disfruta con las clases del taller, es la dinámica de reflexión y discusión que se genera con la resolución de cada problema. Considera que el taller es un espacio que invita a la creatividad y a la originalidad. Expresa que aprende mucho de los estudiantes y de su ingenio al resolver problemas. Además, de valorar el gran clima de respeto, motivación y colaboración que se genera. </p>
+<p class="no-margin">
+<strong>María Ignacia Valenzuela</strong>
+</p>
+<p class="gray no-margin">
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-image-quote image-left">
+<div class="row align-items-center">
+<div class="col-md-6 order-first">
+<div class="uc-image-quote_image">
+<img src="/themes/team/juan_pablo.jpg?v=1" alt="Juan Pablo" draggable="false" />
+</div>
+</div>
+<div class="col-md-6">
+<div class="uc-card">
+<div class="uc-card_body--lg ">
+<p class="my-16"> Licenciado en Matemática y estudiante de Magister en Matemática de la UC. En paralelo, dirige la Vocalía de Sustentabilidad de Matemática y Estadística, un grupo dedicado a fomentar el pensamiento crítico sobre el medio ambiente mediante charlas y talleres de huerto. La relación de Juan Pablo con TRM es larga, iniciando como un destacado alumno del taller. Luego, fue parte del equipo de ayudantes desde 2017 hasta 2021 y en 2022 aceptó el desafío de ser profesor de éste. Su técnica favorita es obtener el ángulo exterior de un triángulo como suma de dos ángulos interiores, conocida como la propiedad interesante 1. </p>
+<p class="no-margin">
+<strong>Juan Pablo Vega</strong>
+</p>
+<p class="gray no-margin">
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-image-quote image-left">
+<div class="row align-items-center">
+<div class="col-md-6 order-first">
+<div class="uc-image-quote_image">
+<img src="/themes/team/vicente.jpg" alt="Vicente" draggable="false" />
+</div>
+</div>
+<div class="col-md-6">
+<div class="uc-card">
+<div class="uc-card_body--lg ">
+<p class="my-16"> Licenciado en Matemática y estudiante de Magíster en Matemática de la UC. El 2015 participó como alumno del TRM, el 2021 como ayudante y desde el 2022 como profesor. Su principal gusto dentro de las matemáticas son los problemas relacionados a geometría. Sostiene que la difusión de matemática es entretenida y necesaria, espera aportar con ello a estudiantes de TRM, sin importar los intereses académicos que tengan. "Mientras se tenga gusto y motivación, podremos formar un buen ambiente de trabajo en conjunto". </p>
+<p class="no-margin">
+<strong>Vicente Monreal</strong>
+</p>
+<p class="gray no-margin">
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="carousel-track d-block d-lg-none">
+<div class="carousel-progress-indicator">
+</div>
+</div>
+<div class="carousel-controls d-none d-lg-flex">
+<div class="prev">
+<svg width="48px" height="16px" viewBox="0 0 48 16" version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+<g transform="translate(-272.000000, 0.000000)" fill="#0176DE">
+<path d="M319.999999,7.99862356 C320,7.9990823 320,7.99954111 320,8 C320,8.00045889 320,8.0009177 319.999999,8.00137644 C319.999683,8.23695673 319.918232,8.47244231 319.755645,8.65920128 L313.646473,15.6766505 C313.296166,16.0790401 312.698312,16.1101069 312.311129,15.7460401 C311.923947,15.3819733 311.894054,14.7606376 312.244362,14.3582479 L316.909085,9 L273.088579,9 C272.487374,9 272,8.55228475 272,8 C272,7.44771525 272.487374,7 273.088579,7 L316.909085,7 L312.244362,1.64175206 C311.894054,1.23936242 311.923947,0.618026698 312.311129,0.253959882 C312.698312,-0.110106935 313.296166,-0.0790401485 313.646473,0.323349491 L319.755645,7.34079872 C319.918232,7.52755769 319.999683,7.76304327 319.999999,7.99862356 Z" id="arrow-forward" >
+</path>
+</g>
+</g>
+</svg>
+</div>
+<div class="uc-carousel_index">
+<span class="index-current current">
+</span> / <span class="index-total">
+</span>
+</div>
+<div class="next">
+<svg width="48px" height="16px" viewBox="0 0 48 16" version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+<g transform="translate(-272.000000, 0.000000)" fill="#0176DE">
+<path d="M319.999999,7.99862356 C320,7.9990823 320,7.99954111 320,8 C320,8.00045889 320,8.0009177 319.999999,8.00137644 C319.999683,8.23695673 319.918232,8.47244231 319.755645,8.65920128 L313.646473,15.6766505 C313.296166,16.0790401 312.698312,16.1101069 312.311129,15.7460401 C311.923947,15.3819733 311.894054,14.7606376 312.244362,14.3582479 L316.909085,9 L273.088579,9 C272.487374,9 272,8.55228475 272,8 C272,7.44771525 272.487374,7 273.088579,7 L316.909085,7 L312.244362,1.64175206 C311.894054,1.23936242 311.923947,0.618026698 312.311129,0.253959882 C312.698312,-0.110106935 313.296166,-0.0790401485 313.646473,0.323349491 L319.755645,7.34079872 C319.918232,7.52755769 319.999683,7.76304327 319.999999,7.99862356 Z" id="arrow-forward" >
+</path>
+</g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<div class="heading-container my-48">
+<h2 class="uc-h3"><%= siteText("home.assistantsTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+<div class="row my-48">
+<div class="col-md-12 order-2 order-md-1">
+<div class="row">
+<div class="col-lg-4 col-md-6 mb-32">
+<div class="uc-card card-height--same">
+<img src="/themes/team/matias_contreras.jpg?v=1" class="card-img" alt="Carlos Román">
+<div class="uc-card_body">
+<h4>
+<a href="" class="uc-btn color-black" target="_blank">Matías Contreras</a>
+</h4>
+<div class="uc-text-divider divider-primary my-12">
+</div>
+<p class="no-margin">
+</p>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 mb-32">
+<div class="uc-card card-height--same">
+<img src="/themes/team/juan_rojas.jpg?v=2" class="card-img" alt="José Samper">
+<div class="uc-card_body">
+<h4>
+<a href="" class="uc-btn color-black" target="_blank">Juan Rojas</a>
+</h4>
+<div class="uc-text-divider divider-primary my-12">
+</div>
+<p class="no-margin">
+</p>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 mb-32">
+<div class="uc-card card-height--same">
+<img src="/themes/team/benjamin_barrios.jpg?v=3" class="card-img" alt="Alejandra Tapia">
+<div class="uc-card_body">
+<h4>
+<a href="" class="uc-btn color-black" target="_blank">Benjamín Barrios</a>
+</h4>
+<div class="uc-text-divider divider-primary my-12">
+</div>
+<p class="no-margin">
+</p>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-lg-4 col-md-6 mb-32">
+<div class="uc-card card-height--same">
+<img src="/themes/team/jose_frias.jpg?v=1" class="card-img" alt="Carlos Román">
+<div class="uc-card_body">
+<h4>
+<a href="" class="uc-btn color-black" target="_blank">José Antonio Frías</a>
+</h4>
+<div class="uc-text-divider divider-primary my-12">
+</div>
+<p class="no-margin">
+</p>
+</div>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 mb-32">
+<div class="uc-card card-height--same">
+<img src="/themes/team/tiare_novoa.jpg?v=1" class="card-img" alt="José Samper">
+<div class="uc-card_body">
+<h4>
+<a href="" class="uc-btn color-black" target="_blank">Tiare Novoa</a>
+</h4>
+<div class="uc-text-divider divider-primary my-12">
+</div>
+<p class="no-margin">
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="heading-container">
+<h2 class="uc-h3 mb-8"><%= siteText("home.testimonialsTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+<div class="row my-32">
+<div class="col-md-12 order-2 order-md-1">
+<div class="row">
+<div class="container my-40">
+<div class="uc-carousel-cards" data-carousel="uc-carousel-cards-100" data-type="cards" data-items="1" data-sm-items="2" data-slideby="1" data-loop="false" data-controls="true" data-speed="500" data-autoplay-text="true" data-prev-button=".carousel-controls-100 .prev" data-next-button=".carousel-controls-100 .next" data-counter="true" data-track="true" >
+<!-- los atributos data-carousel, data-prev-button y data-next-button deben ser clases únicas (seguidas de .prev/.next en el caso de los controles), si se repiten en el DOM puede ocasionar errores cuando hay mas de un carousel-->
+<div class="uc-carousel-cards-100">
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> Mientras me adentraba en el campo de la católica, llamó mi atención los números alrededor. Ululando entre los árboles, dividiéndose y multiplicándose. Las potencias conversaban con las raíces, y las fórmulas se dejaban rodear por los números, que se apiñaban, admirándolas. Escondidos entre las ramas, había cubos, circunferencias, triángulos, cuadrados, prismas, y otras muchas más figuras. Mientras, las probabilidades jugaban con la gente que iba y venía de clases. La imaginación se mezcló con las matemáticas, como si nunca se hubieran contradicho en otra vida. Finalmente, entré a mi sala de TRM, con una infinidad de oportunidades ante mí.” </p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Danna</p>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> —Sobre la fiesta de este viernes, lo siento, tengo TRM, no podré ir.<br> —¿Aun sigues con eso? De por si no tienes nada de tiempo libre con el preu, y te gastas tu poco tiempo de un viernes por la tarde para ir a clases que ni te sirven para la PAES, donde te dejan aún más tarea, ¿y encima de matemáticas? Eres raro.<br> —No lo entenderías, es mucho más que eso. Es un lugar donde uno aprende a pensar, a cuestionar, y entender el porqué de todo; donde puedes salirte de la caja y ver maravillosas cosas que jamás podrías haberte imaginado.”<br>
+</p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Juan</p>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> Mi experiencia ha sido difícil, ya que es una matemática y mentalidad que no había visto, es como otro mundo, pero es sorprendente lo que hemos podido llegar a ver, mucho de lo que está aquí es más que solo matemáticas y sus soluciones, es ver de otra manera las matemáticas, tanto el cómo pensar para los problemas, a cuentos, historias, teoremas, que van más allá, equilibrar estas cosas con lo que uno hace a diario es tener otra mirada y hacer matemáticas una tarde viajando a otro mundo con las increíbles personas y compañeros que se pueden encontrar aquí.” </p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Nicolás</p>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> Resumir esta travesía en tan solo cien palabras es complicado. Al principio, no sabia si me iba a gustar el hecho de conectarme viernes tras viernes a estudiar matemáticas, pero tras pocas clases, me di cuenta de que no era tan solo eso. Las casi quinientas personas que nos unimos a principios del 2021, cada uno encerrado en su habitación debido a la pandemia, nos hicimos una familia. Ya no era tan solo matemáticas, eran las experiencias que se formaban con nuevos amigos. Algunas de estas experiencias serán irrepetibles, por lo que les digo de corazón a los profesores, gracias.” </p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Pablo</p>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> Es un taller en el cual se va a disfrutar y aplicar los conocimientos que se tienen en general, te enseñan a entender las matemáticas desde otra perspectiva. Por lo que puedo decir orgullosa que TRM no solo significa Taller de Razonamiento Matemático, si no que, también es T de talento, triunfo y tenacidad, que son las palabras que nos describen, aunque en matemáticas las ocupamos más como T de total, tangente y triangular. Así mismo, la R representa el razonar, reír y recrear, o más bien...R de raíz, radio y radical, términos muy utilizados en nuestros desafíos. Por último y no menos importante la M de mérito, mejora y mucho más o M de matemática, moda y multiplicar. Así visto de esta manera este taller no sólo representa aprendizajes matemáticos, sino que de la vida cotidiana.” </p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Rocío</p>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> Como experiencia, deseo reconocer, agradecer y valorar la instancia de poder participar en TRM en estos de 2 años, donde pude, por medio de las clases, desafíos y constancia, ampliar mi visión de lo que representa la matemática día a día en mi vida por medio de experimentar procesos como las resoluciones y demostraciones de diversos problemas, aplicando lo aprendido alrededor de este interesante taller todos los viernes. Además, destaco el considerable esfuerzo que demostraron los docentes en el proceso y la voluntad de poder enseñar a jóvenes que están interesados en aprender sobre del maravilloso mundo de las matemáticas, con el deseo de que estas nos brinden las herramientas para poder crear soluciones y cambiar nuestra realidad y mundo” </p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Tomás</p>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="uc-card">
+<div class="uc-card_body--lg">
+<span class="mb-16">
+<i class="uc-icon uc-icon-quote">format_quote</i>
+</span>
+<p> Un día a una joven con ansias de crecer y estudiar en lugares superiores, le llega una curiosa propuesta en medio de una clase online, una invitación a un taller de matemática en una de las mejores universidades, a la cual debía postular junto a otros cientos de candidatos. Y ahí estaba, dudando de mí misma, ¿sería seleccionada entre tantos estudiantes de grados mayores?, y llego el día de los resultados… quedé. OMG no lo creía, aunque, ese solo era el inicio de una travesía llena, pero llena de desafíos (literalmente) y obstáculos. No creí que podría, pero aquí estoy tratando de resumir 2 largos años en 100 palabras mientras recuerdo muchas anécdotas como mi primer día, no entendía nada, parecía que hablaban en chino y aún lo pienso (aunque ya no tanto) o la vergüenza de pedir ayuda en todos los desafíos a mis compañeros (a los cuales les agradezco mucho) que luego pude hacer yo sola, entre otras. Bueno, fue una gran experiencia, no puedo creer que acabo y si pudiera describir en simples palabras fue interesante, desafiante e inspirador.” </p>
+</div>
+<div class="uc-card_footer d-flex flex-row">
+<div class="">
+<p class="no-mar text-weight--bold no-margin">Adani</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="carousel-track d-block d-lg-none">
+<div class="carousel-progress-indicator">
+</div>
+</div>
+<div class="carousel-controls d-none d-lg-flex carousel-controls-100">
+<div class="prev">
+<svg width="48px" height="16px" viewBox="0 0 48 16" version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+<g transform="translate(-272.000000, 0.000000)" fill="#0176DE">
+<path d="M319.999999,7.99862356 C320,7.9990823 320,7.99954111 320,8 C320,8.00045889 320,8.0009177 319.999999,8.00137644 C319.999683,8.23695673 319.918232,8.47244231 319.755645,8.65920128 L313.646473,15.6766505 C313.296166,16.0790401 312.698312,16.1101069 312.311129,15.7460401 C311.923947,15.3819733 311.894054,14.7606376 312.244362,14.3582479 L316.909085,9 L273.088579,9 C272.487374,9 272,8.55228475 272,8 C272,7.44771525 272.487374,7 273.088579,7 L316.909085,7 L312.244362,1.64175206 C311.894054,1.23936242 311.923947,0.618026698 312.311129,0.253959882 C312.698312,-0.110106935 313.296166,-0.0790401485 313.646473,0.323349491 L319.755645,7.34079872 C319.918232,7.52755769 319.999683,7.76304327 319.999999,7.99862356 Z" id="arrow-forward" >
+</path>
+</g>
+</g>
+</svg>
+</div>
+<div class="uc-carousel_index">
+<span class="index-current current">
+</span> / <span class="index-total">
+</span>
+</div>
+<div class="next">
+<svg width="48px" height="16px" viewBox="0 0 48 16" version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+<g transform="translate(-272.000000, 0.000000)" fill="#0176DE">
+<path d="M319.999999,7.99862356 C320,7.9990823 320,7.99954111 320,8 C320,8.00045889 320,8.0009177 319.999999,8.00137644 C319.999683,8.23695673 319.918232,8.47244231 319.755645,8.65920128 L313.646473,15.6766505 C313.296166,16.0790401 312.698312,16.1101069 312.311129,15.7460401 C311.923947,15.3819733 311.894054,14.7606376 312.244362,14.3582479 L316.909085,9 L273.088579,9 C272.487374,9 272,8.55228475 272,8 C272,7.44771525 272.487374,7 273.088579,7 L316.909085,7 L312.244362,1.64175206 C311.894054,1.23936242 311.923947,0.618026698 312.311129,0.253959882 C312.698312,-0.110106935 313.296166,-0.0790401485 313.646473,0.323349491 L319.755645,7.34079872 C319.918232,7.52755769 319.999683,7.76304327 319.999999,7.99862356 Z" id="arrow-forward" >
+</path>
+</g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-lg-6">
+<div class="heading-container">
+<h2 class="uc-h3 mb-8"><%= siteText("home.galleryTitle") %></h2>
+<span class="uc-heading-decoration">
+</span>
+</div>
+</div>
+<div class="col-lg-6 d-none d-lg-block">
+<div class="text-right">
+<a href="/galeria/" class="uc-btn btn-inline"> Ver todas las imágenes<i class="uc-icon icon-shape--rounded">add</i>
+</a>
+</div>
+</div>
+</div>
+<div class="row my-32">
+<div class="container my-40">
+<div class="uc-carousel-cards" data-carousel="uc-carousel-cards_content-2" data-type="cards" data-items="3" data-sm-items="2" data-slideby="1" data-loop="false" data-controls="true" data-speed="500" data-autoplay-text="true" data-prev-button=".carousel-controls-c .prev" data-next-button=".carousel-controls-c .next" data-counter="true" data-track="true" >
+<!-- los atributos data-carousel, data-prev-button y data-next-button deben ser clases únicas (seguidas de .prev/.next en el caso de los controles), si se repiten en el DOM puede ocasionar errores cuando hay mas de un carousel-->
+<div class="uc-carousel-cards_content-2">
+<div class="item">
+<div class="uc-card card-bg--image card-gradient--bottom-blue" style="max-width: 380px" >
+<img class="uc-card-img" src="<%= siteText("gallery.image.2023.2") %>" alt="TRM" />
+</div>
+</div>
+<div class="item">
+<div class="uc-card card-bg--image card-gradient--bottom-blue" style="max-width: 380px" >
+<img class="uc-card-img" src="<%= siteText("gallery.image.2023.5") %>" alt="TRM" />
+</div>
+</div>
+<div class="item">
+<div class="uc-card card-bg--image card-gradient--bottom-blue" style="max-width: 380px" >
+<img class="uc-card-img" src="<%= siteText("gallery.image.2023.4") %>" alt="TRM" />
+</div>
+</div>
+<div class="item">
+<div class="uc-card card-bg--image card-gradient--bottom-blue" style="max-width: 380px" >
+<img class="uc-card-img" src="<%= siteText("gallery.image.2022.3") %>" alt="TRM" />
+</div>
+</div>
+<div class="item">
+<div class="uc-card card-bg--image card-gradient--bottom-blue" style="max-width: 380px" >
+<img class="uc-card-img" src="<%= siteText("gallery.image.2022.8") %>" alt="TRM" />
+</div>
+</div>
+<div class="item">
+<div class="uc-card card-bg--image card-gradient--bottom-blue" style="max-width: 380px" >
+<img class="uc-card-img" src="<%= siteText("gallery.image.2022.9") %>" alt="TRM" />
+</div>
+</div>
+</div>
+<div class="carousel-track d-block d-lg-none">
+<div class="carousel-progress-indicator">
+</div>
+</div>
+<div class="carousel-controls d-none d-lg-flex carousel-controls-c">
+<div class="prev">
+<svg width="48px" height="16px" viewBox="0 0 48 16" version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+<g transform="translate(-272.000000, 0.000000)" fill="#0176DE">
+<path d="M319.999999,7.99862356 C320,7.9990823 320,7.99954111 320,8 C320,8.00045889 320,8.0009177 319.999999,8.00137644 C319.999683,8.23695673 319.918232,8.47244231 319.755645,8.65920128 L313.646473,15.6766505 C313.296166,16.0790401 312.698312,16.1101069 312.311129,15.7460401 C311.923947,15.3819733 311.894054,14.7606376 312.244362,14.3582479 L316.909085,9 L273.088579,9 C272.487374,9 272,8.55228475 272,8 C272,7.44771525 272.487374,7 273.088579,7 L316.909085,7 L312.244362,1.64175206 C311.894054,1.23936242 311.923947,0.618026698 312.311129,0.253959882 C312.698312,-0.110106935 313.296166,-0.0790401485 313.646473,0.323349491 L319.755645,7.34079872 C319.918232,7.52755769 319.999683,7.76304327 319.999999,7.99862356 Z" id="arrow-forward" >
+</path>
+</g>
+</g>
+</svg>
+</div>
+<div class="uc-carousel_index">
+<span class="index-current current">
+</span> / <span class="index-total">
+</span>
+</div>
+<div class="next">
+<svg width="48px" height="16px" viewBox="0 0 48 16" version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+<g transform="translate(-272.000000, 0.000000)" fill="#0176DE">
+<path d="M319.999999,7.99862356 C320,7.9990823 320,7.99954111 320,8 C320,8.00045889 320,8.0009177 319.999999,8.00137644 C319.999683,8.23695673 319.918232,8.47244231 319.755645,8.65920128 L313.646473,15.6766505 C313.296166,16.0790401 312.698312,16.1101069 312.311129,15.7460401 C311.923947,15.3819733 311.894054,14.7606376 312.244362,14.3582479 L316.909085,9 L273.088579,9 C272.487374,9 272,8.55228475 272,8 C272,7.44771525 272.487374,7 273.088579,7 L316.909085,7 L312.244362,1.64175206 C311.894054,1.23936242 311.923947,0.618026698 312.311129,0.253959882 C312.698312,-0.110106935 313.296166,-0.0790401485 313.646473,0.323349491 L319.755645,7.34079872 C319.918232,7.52755769 319.999683,7.76304327 319.999999,7.99862356 Z" id="arrow-forward" >
+</path>
+</g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="uc-footer">
+<div class="container pb-80">
+<div class="row align-items-center justify-content-between">
+<div class="col-lg-4 mb-32">
+<p class="uc-subtitle subtitle-extended color-white mt-32"><%= siteText("site.footerName") %></p>
+</div>
+<div class="col-lg-4 text-left text-lg-right">
+<div class="uc-subtitle color-white mb-16">TRM</div>
+<div class="mb-16"><%= siteText("site.address") %></div>
+<div class="mb-16">
+<i class="uc-icon">mail</i> <%= siteText("site.email") %></div>
+<ul class="uc-footer_social">
+<li>
+<a href="<%= siteText("site.facebook") %>">
+<img src="https://kit-digital-uc-prod.s3.amazonaws.com/assets/social-icon-facebook.svg" alt="Facebook" />
+</a>
+</li>
+<li>
+<a href="<%= siteText("site.instagram") %>">
+<img src="https://kit-digital-uc-prod.s3.amazonaws.com/assets/social-icon-instagram.svg" alt="Instagram" />
+</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="uc-global-footer">
+</div>
+</footer>
+<script src="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/js/uc-kitdigital.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+</script>
+</body>
+</html> 

@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+npm-debug.log*
+private/
+public/uploads/
+/*.xlsx
+docs/*
+!docs/referencia/
+docs/referencia/*
+!docs/referencia/colegios.csv

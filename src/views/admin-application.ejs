@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de postulación · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Ficha <%= application.id %></h1>
+  <p><a href="/admin/postulaciones/<%= encodeURIComponent(application.id) %>/editar">Editar datos de contacto</a></p>
+  <h2 class="uc-h4">Postulante</h2>
+  <dl class="row">
+    <dt class="col-sm-3">RUT</dt><dd class="col-sm-9"><%= application.rutNormalized %></dd>
+    <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9"><%= `${application.nombre} ${application.apepat} ${application.apemat}`.trim() %></dd>
+    <dt class="col-sm-3">Correo</dt><dd class="col-sm-9"><%= application.email %></dd>
+    <dt class="col-sm-3">Nacimiento</dt><dd class="col-sm-9"><%= application.birthDate %></dd>
+    <dt class="col-sm-3">Género</dt><dd class="col-sm-9"><%= application.gender %></dd>
+    <dt class="col-sm-3">Curso</dt><dd class="col-sm-9"><%= application.curso %></dd>
+    <dt class="col-sm-3">Colegio</dt><dd class="col-sm-9"><%= application.schoolName %> · <%= application.schoolComuna %></dd>
+    <dt class="col-sm-3">Fecha de postulación</dt><dd class="col-sm-9"><%= application.createdAt %></dd>
+    <dt class="col-sm-3">Motivación</dt><dd class="col-sm-9"><%= application.carta %></dd>
+  </dl>
+  <h2 class="uc-h4">Recomendador y carta confidencial</h2>
+  <dl class="row">
+    <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9"><%= application.nombre_profesor %></dd>
+    <dt class="col-sm-3">Correo</dt><dd class="col-sm-9"><%= application.email_profesor %></dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9"><%= application.recommendation ? "Recibida" : "Pendiente" %></dd>
+    <% if (application.recommendation) { %>
+      <dt class="col-sm-3">Colegio informado</dt><dd class="col-sm-9"><%= application.recommendation.schoolName %></dd>
+      <dt class="col-sm-3">Dependencia</dt><dd class="col-sm-9"><%= application.recommendation.dependency %></dd>
+      <dt class="col-sm-3">Promedio</dt><dd class="col-sm-9"><%= application.recommendation.teacherAverage %></dd>
+      <% application.recommendation.answers && Object.entries(application.recommendation.answers).forEach(([question, answer]) => { %>
+        <dt class="col-sm-3"><%= question.toUpperCase() %></dt><dd class="col-sm-9"><%= answer %></dd>
+      <% }) %>
+    <% } %>
+  </dl>
+  <a class="uc-btn btn-inline" href="/admin?period=<%= encodeURIComponent(application.period) %>">Volver a postulaciones</a>
+</main>
+</body>
+</html>

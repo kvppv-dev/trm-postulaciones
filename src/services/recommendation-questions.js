@@ -1,0 +1,22 @@
+export const recommendationQuestions = [
+  "El o la estudiante logra entender rápidamente la forma en la cual se resuelve un ejercicio cuando se le ha explicado explícitamente cómo se realiza.",
+  "El o la estudiante requiere de poca práctica para poder dominar la implementación de un algoritmo enseñado explícitamente para resolver un tipo de problema dado.",
+  "El o la estudiante necesita de estimulación adicional con nuevos ejercicios o problemas para aplicar los algoritmos aprendidos explícitamente en la clase, ya que rápidamente resuelve los ejercicios propuestos para todo el curso.",
+  "El o la estudiante memoriza rápidamente fórmulas y teoremas presentados explícitamente en la clase, logrando usarlos efectivamente en poco tiempo.",
+  "Al enfrentarse a un problema matemático que requiere que el o la estudiante escoja procedimientos de resolución enseñados explícitamente con anterioridad, él o ella logra hallar el más adecuado para poder brindarle una respuesta lógica.",
+  "Al momento de resolver un problema propuesto por el profesor para un tema en particular, el o la estudiante logra responder la tarea por más de un mecanismo.",
+  "Frente a la resolución de un tipo de ejercicio en la asignatura, el o la estudiante cruza información con otros contenidos de la disciplina (adquiridos voluntariamente o a través de clases previas) intentando buscar conjeturas que le permitan conectar todo lo aprendido para resolver el problema planteado.",
+  "Habitualmente, el o la estudiante le consulta sobre nuevas formas que ha hallado para poder resolver un ejercicio o problema específico que fue resuelto de una forma en particular dentro de la clase, con el fin de buscar explicaciones matemáticas mas complejas para su resolución.",
+  "Tras la resolución de un problema matemático en particular, el o la estudiante formula nuevos cuestionamientos de este que podrían ser resueltos empleando los mismos o nuevos conocimientos matemáticos.",
+  "Luego de resolver ejercicios en específico, el o la estudiante propone o brinda explicaciones a otros fenómenos relacionados al problema, buscando extrapolar los datos presentados para operar hacia la resolución de interrogantes enlazadas al tema estipulado en el ejercicio.",
+  "El o la estudiante le presenta habitualmente preguntas sobre los temas estudiados en la clase, explicitando sus idearios, lógicas o líneas direccionales sobre cómo está utilizando la información adquirida para poder dar explicaciones lógicas a fenómenos relacionados.",
+  "El o la estudiante aplica o usa los conocimientos adquiridos en la disciplina para intentar resolver problemas o cuestionamientos provenientes desde otras áreas del conocimiento.",
+  "El o la estudiante utiliza herramientas del pensamiento matemático para resolver problemas no rutinarios utilizando modelación o formulación de ecuaciones que explican el comportamiento de ciertas variables.",
+  "El o la estudiante utiliza softwares de procesamiento de datos para la resolución de problemas matemáticos o de otras disciplinas.",
+  "Tras procesar información de datos a nivel computacional, el o la estudiante es capaz de visualizar sus hallazgos en grafas, visualizadores o planteando conclusiones generales.",
+  "El o la estudiante es capaz de reconocer que datos o variables son de utilidad para resolver un problema planteado.",
+  "En la resolución de problemas complejos, el o la estudiante argumenta sus hallazgos utilizando explícitamente modelos matemáticos que explican la relación de las variables estudiadas.",
+  "El o la estudiante reflexiona críticamente sobre sus razonamientos, hallazgos o modelos matemáticos, incluyendo un análisis de fortalezas y debilidades percibidas durante el proceso de aprendizaje.",
+  "El o la estudiante, idea y pone en práctica soluciones operativas para atender las dificultades que fueron auto percibidas por el/ella durante el proceso de aprendizaje.",
+  "El o la estudiante idea y expone con claridad modelos, herramientas o estrategias matemáticas que serían útiles para resolver problemáticas del país o del entorno sociodemográfico circundante."
+];

@@ -1,0 +1,40 @@
+<%
+  const navigation = [
+    { href: "/admin", label: "Postulaciones", active: adminPath === "/admin" || adminPath.startsWith("/admin/postulaciones") || adminPath.startsWith("/admin/correos"), icon: "M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5" },
+    { href: "/admin/seleccionados", label: "Seleccionados", active: adminPath.startsWith("/admin/seleccionados"), icon: "M9 11l3 3 7-7 M4 4h16v16H4z" },
+    { href: "/admin/periodos", label: "Períodos", active: adminPath.startsWith("/admin/periodos"), icon: "M4 6h16v14H4z M8 3v6 M16 3v6 M4 11h16" },
+    { href: "/admin/usuarios", label: "Usuarios", active: adminPath.startsWith("/admin/usuarios"), icon: "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21v-2a8 8 0 0 1 16 0v2" },
+    { href: "/admin/edicion-sitio", label: "Edición del sitio", active: adminPath.startsWith("/admin/edicion-sitio"), icon: "M4 20l1-5L16 4l4 4L9 19z M13 7l4 4" }
+  ];
+  const currentSection = navigation.find((item) => item.active)?.label || "Administración";
+%>
+<a href="#admin-main" class="admin-skip">Saltar al contenido</a>
+<aside class="admin-sidebar">
+  <a href="/admin" class="admin-brand" aria-label="Administración TRM">
+    <span class="admin-brand-mark" aria-hidden="true">TRM</span>
+    <span><strong>Administración</strong><small>Facultad de Matemáticas UC</small></span>
+  </a>
+  <p class="admin-nav-caption">Gestión del programa</p>
+  <nav class="admin-menu" aria-label="Secciones de administración">
+    <% navigation.forEach((item) => { %>
+      <a href="<%= item.href %>" <% if (item.active) { %>aria-current="page"<% } %>>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<%= item.icon %>"></path></svg>
+        <span><%= item.label %></span>
+      </a>
+    <% }) %>
+  </nav>
+  <div class="admin-sidebar-footer">
+    <a href="/" target="_blank" rel="noopener">Ver sitio público ↗</a>
+    <p>Taller de Razonamiento Matemático<br>Pontificia Universidad Católica de Chile</p>
+  </div>
+</aside>
+<header class="admin-topbar">
+  <div><span class="admin-topbar-label">Panel de coordinación</span><strong><%= currentSection %></strong></div>
+  <div class="admin-account">
+    <span class="admin-account-email"><%= adminEmail %></span>
+    <form method="post" action="/admin/logout">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="uc-btn btn-inline" type="submit">Cerrar sesión</button>
+    </form>
+  </div>
+</header>

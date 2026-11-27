@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postulaciones · Administración TRM</title>
+<link rel="stylesheet" href="https://kit-digital-uc-prod.s3.amazonaws.com/uc-kitdigital/css/uc-kitdigital.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-layout">
+<%- include("admin-nav", { csrfToken, adminEmail }) %>
+<main id="admin-main" class="admin-main">
+  <h1 class="uc-h2">Postulantes al Taller de Razonamiento Matemático</h1>
+  <p>Consulta las fichas, revisa el estado de las recomendaciones y descarga la información del período.</p>
+  <% if (notice) { %><div class="alert alert-info" role="status"><%= notice %></div><% } %>
+  <% if (importCount) { %><div class="alert alert-success" role="status">Se importaron <%= importCount %> postulaciones. No se enviaron correos.</div><% } %>
+  <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+  <form class="mb-24" action="/admin" method="get">
+    <label class="form-label" for="period">Seleccione período de postulación</label>
+    <select class="form-select" id="period" name="period">
+      <% periods.forEach((period) => { %><option value="<%= period.id %>" <%= selectedPeriod === period.id ? "selected" : "" %>><%= period.label %></option><% }) %>
+    </select>
+    <button class="uc-btn btn-inline mt-8" type="submit">Ver período</button>
+  </form>
+  <div class="d-flex flex-wrap gap-2 mb-24">
+    <a class="uc-btn btn-cta" href="/admin/exportar/postulaciones?period=<%= encodeURIComponent(selectedPeriod) %>">EXPORTAR A EXCEL · 43 columnas</a>
+    <a class="uc-btn btn-inline" href="/admin/seleccionados">Administrar seleccionados · 34 columnas</a>
+  </div>
+  <section class="uc-card card-body mb-24">
+    <h2 class="uc-h4">Carga masiva de postulantes históricos</h2>
+    <p>Importa la planilla de postulaciones con sus 43 encabezados, asignándola al período seleccionado. La carga agrega registros, no reemplaza los existentes; si algún RUT ya está en ese período, se cancela el archivo completo. No se envían correos.</p>
+    <p class="mb-16">Formato .xlsx · Máximo 8 MB y 5.000 filas.</p>
+    <form method="post" action="/admin/postulaciones/cargar" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="period" value="<%= selectedPeriod %>">
+      <label class="form-label" for="archivo-postulaciones">Archivo Excel (.xlsx)</label>
+      <input class="form-control mb-16" id="archivo-postulaciones" name="archivo" type="file" accept=".xlsx" required>
+      <button class="admin-import-button" type="submit">Importar postulantes</button>
+    </form>
+  </section>
+  <form class="row g-2 mb-16" action="/admin" method="get">
+    <input type="hidden" name="period" value="<%= selectedPeriod %>">
+    <div class="col-sm-8"><label class="visually-hidden" for="q">Buscar</label><input id="q" name="q" value="<%= search %>" class="form-control" placeholder="Buscar por RUT, nombre o correo"></div>
+    <div class="col-sm-4"><button class="uc-btn btn-inline" type="submit">Buscar</button></div>
+  </form>
+  <form method="post" action="/admin/correos/preparar">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="source" value="applications">
+    <input type="hidden" name="period" value="<%= selectedPeriod %>">
+    <section class="uc-card card-body mb-24">
+      <h2 class="uc-h4">Envío masivo de correos</h2>
+      <% if (demoMode) { %>
+        <p class="mb-0">Los envíos masivos están deshabilitados en la demo. Para probar correo, usa una postulación individual con el destinatario autorizado.</p>
+      <% } else { %>
+      <p>“Todos pendientes” incluye estudiantes sin correo enviado y profesores sin correo enviado cuya recomendación sigue pendiente. En los registros marcados puedes reenviar al profesor mientras no haya entregado la carta.</p>
+      <fieldset class="mb-16">
+        <legend class="form-label">Destinatarios</legend>
+        <label class="me-16"><input type="radio" name="audience" value="both" checked> Estudiantes y profesores</label>
+        <label class="me-16"><input type="radio" name="audience" value="students"> Solo estudiantes</label>
+        <label><input type="radio" name="audience" value="teachers"> Solo profesores</label>
+      </fieldset>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="admin-import-button" type="submit" name="selectionMode" value="all">Preparar envío a todos los pendientes</button>
+        <button class="uc-btn btn-inline" type="submit" name="selectionMode" value="selected">Preparar envío a los marcados</button>
+      </div>
+      <p class="mb-0 mt-8"><small>Se enviará un máximo de 400 correos por operación. La revisión previa mostrará los destinatarios y cantidades.</small></p>
+      <% } %>
+    </section>
+    <div class="admin-table-heading"><h2>Postulaciones del período</h2><span><%= applications.length %> registros en esta vista</span></div>
+    <div class="table-wrap" role="region" aria-label="Listado de postulaciones" tabindex="0">
+      <table class="uc-table">
+        <thead><tr><th>Marcar</th><th>Acciones</th><th>Ficha</th><th>RUT</th><th>Correo</th><th>Nombre</th><th>Apellido paterno</th><th>Apellido materno</th><th>Curso</th><th>X</th><th>Estado</th><th>Alumno confirma</th><th>Recomendación</th><th>Correo estudiante</th><th>Correo profesor</th></tr></thead>
+        <tbody>
+        <% applications.forEach((application) => { %>
+          <tr>
+            <td><input type="checkbox" name="targetIds" value="<%= application.id %>" aria-label="Marcar ficha <%= application.id %>" <%= demoMode ? "disabled" : "" %>></td>
+            <td class="text-nowrap">
+              <a class="admin-action" href="/admin/postulaciones/<%= encodeURIComponent(application.id) %>" aria-label="Consultar ficha <%= application.id %>" title="Consultar">⌕</a>
+              <a class="admin-action" href="/admin/postulaciones/<%= encodeURIComponent(application.id) %>/editar" aria-label="Editar ficha <%= application.id %>" title="Editar">✎</a>
+              <% if (application.studentMailPending || application.teacherMailPending) { %>
+                <button class="uc-btn btn-inline" type="submit" formaction="/admin/postulaciones/<%= encodeURIComponent(application.id) %>/reenviar" aria-label="Reenviar correos pendientes de la ficha <%= application.id %>">Reenviar pendientes</button>
+              <% } %>
+            </td>
+            <td><%= application.ficha %></td><td><%= application.rut %></td><td><%= application.email %></td>
+            <td><%= application.nombre %></td><td><%= application.apepat %></td><td><%= application.apemat %></td>
+            <td><%= application.curso %></td><td></td><td><%= application.estado %></td>
+            <td><span class="admin-status <%= application.alumnoConfirma === 'Pendiente' ? 'admin-status-pending' : 'admin-status-complete' %>"><%= application.alumnoConfirma %></span></td>
+            <td><span class="admin-status <%= application.recommendation === 'Pendiente' ? 'admin-status-pending' : 'admin-status-complete' %>"><%= application.recommendation %></span></td>
+            <td>
+              <span class="admin-status <%= application.studentEmail === 'Pendiente' ? 'admin-status-pending' : 'admin-status-complete' %>"><%= application.studentEmail %></span>
+              <% if (application.studentMailError) { %><small class="text-danger d-block"><%= application.studentMailError %></small><% } %>
+            </td>
+            <td>
+              <span class="admin-status <%= application.teacherEmail === 'Pendiente' ? 'admin-status-pending' : 'admin-status-complete' %>"><%= application.teacherEmail %></span>
+              <% if (application.teacherMailError) { %><small class="text-danger d-block"><%= application.teacherMailError %></small><% } %>
+            </td>
+          </tr>
+        <% }) %>
+        <% if (!applications.length) { %><tr><td colspan="15">No hay postulaciones para este período o búsqueda.</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</main>
+</body>
+</html>
