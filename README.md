@@ -68,6 +68,10 @@ Ingresa una contraseña de al menos 12 caracteres y copia el hash resultante en 
 
 El envío de correos no funciona hasta configurar SMTP. En producción, el inicio falla si faltan las claves esenciales o si `PUBLIC_BASE_URL` no es el origen HTTPS público (sin ruta). Nunca desactives la validación del reCAPTCHA en ese entorno.
 
+### Ambiente de pruebas
+
+Con `DEMO_MODE=true`, el sitio queda protegido por el usuario `DEMO_USER` y la contraseña cuyo hash bcrypt está en `DEMO_PASSWORD_HASH`; muestra un aviso de ambiente de revisión y guarda los datos en `private/trm-demo.xlsx`. SMTP y reCAPTCHA son opcionales: los correos solo se envían a `DEMO_SMTP_RECIPIENT` (o a `SMTP_USER` si no se define) y los envíos masivos quedan bloqueados. En este modo `PUBLIC_BASE_URL` puede usar `http://`, por ejemplo con la IP de un servidor interno; la cookie de sesión deja de exigir HTTPS y el navegador no fuerza los recursos a HTTPS. Usa solo datos ficticios.
+
 ## Datos y exportaciones
 
 ### Prueba SMTP desde el equipo local

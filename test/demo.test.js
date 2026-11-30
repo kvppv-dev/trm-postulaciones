@@ -169,6 +169,45 @@ test("la demo informa cuando hay un destinatario de prueba configurado", async (
   assert.doesNotMatch(page.text, /Correos desactivados/);
 });
 
+test("la demo por HTTP no exige HTTPS en la cookie ni en los recursos", async () => {
+  const passwordHash = await bcrypt.hash("demo-test-password", 4);
+  async function loginPage(publicBaseUrl) {
+    const env = {
+      NODE_ENV: "production",
+      DEMO_MODE: "true",
+      DEMO_USER: "revision",
+      DEMO_PASSWORD_HASH: passwordHash,
+      SESSION_SECRET: "demo-test-session-secret-with-more-than-32-characters",
+      TRUST_PROXY: "true",
+      PUBLIC_BASE_URL: publicBaseUrl
+    };
+    const app = createApp({
+      env,
+      store: {
+        async listContent() { return []; },
+        async listUsers() { return []; },
+        async listPeriods() { return []; }
+      },
+      schoolCatalog: { search() { return []; } },
+      mailer: createMailer(env)
+    });
+    return request(app)
+      .get("/admin/login")
+      .set("X-Forwarded-Proto", publicBaseUrl.startsWith("https:") ? "https" : "http")
+      .auth("revision", "demo-test-password");
+  }
+
+  const http = await loginPage("http://10.0.0.5");
+  assert.equal(http.status, 200);
+  assert.doesNotMatch(http.headers["set-cookie"].join(";"), /Secure/i);
+  assert.doesNotMatch(http.headers["content-security-policy"], /upgrade-insecure-requests/);
+
+  const https = await loginPage("https://trm.example.test");
+  assert.equal(https.status, 200);
+  assert.match(https.headers["set-cookie"].join(";"), /Secure/i);
+  assert.match(https.headers["content-security-policy"], /upgrade-insecure-requests/);
+});
+
 test("la demo con reCAPTCHA configurado exige y verifica el token en Google", async (t) => {
     const env = {
       NODE_ENV: "production",

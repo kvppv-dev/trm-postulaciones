@@ -324,10 +324,12 @@ export function createApp({ store, schoolCatalog, mailer, env = process.env }) {
   app.set("view engine", "ejs");
   app.set("views", path.join(currentDirectory, "views"));
   if (env.TRUST_PROXY === "true") app.set("trust proxy", 1);
+  const plainHttp = /^http:\/\//i.test(env.PUBLIC_BASE_URL || "");
   app.use(
     helmet({
       contentSecurityPolicy: {
         directives: {
+          upgradeInsecureRequests: plainHttp ? null : [],
           defaultSrc: ["'self'"],
           baseUri: ["'self'"],
           connectSrc: ["'self'", "https://www.google.com", "https://www.gstatic.com"],
@@ -391,7 +393,7 @@ export function createApp({ store, schoolCatalog, mailer, env = process.env }) {
         httpOnly: true,
         maxAge: 8 * 60 * 60 * 1000,
         sameSite: "strict",
-        secure: env.NODE_ENV === "production"
+        secure: env.NODE_ENV === "production" && !plainHttp
       }
     })
   );

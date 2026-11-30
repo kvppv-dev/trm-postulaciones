@@ -42,12 +42,16 @@ async function start() {
       throw new Error("PUBLIC_BASE_URL debe ser una URL HTTPS válida.");
     }
     if (
-      publicBaseUrl.protocol !== "https:" ||
+      !(publicBaseUrl.protocol === "https:" || (demo && publicBaseUrl.protocol === "http:")) ||
       publicBaseUrl.pathname !== "/" ||
       publicBaseUrl.search ||
       publicBaseUrl.hash
     ) {
-      throw new Error("PUBLIC_BASE_URL debe ser el origen HTTPS público, sin rutas ni parámetros.");
+      throw new Error(
+        demo
+          ? "PUBLIC_BASE_URL debe ser el origen público HTTP o HTTPS, sin rutas ni parámetros."
+          : "PUBLIC_BASE_URL debe ser el origen HTTPS público, sin rutas ni parámetros."
+      );
     }
   }
 
