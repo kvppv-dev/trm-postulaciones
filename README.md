@@ -48,6 +48,7 @@ Antes de habilitar postulaciones, completa `.env` con valores entregados por la 
 - `NODE_ENV=production`
 - `SESSION_SECRET`: secreto aleatorio de al menos 32 caracteres.
 - `TRUST_PROXY=true` si HTTPS termina en un proxy inverso autorizado.
+- `HOST=127.0.0.1` para aceptar conexiones solo desde el proxy inverso local.
 - `ADMIN_EMAIL`: correo autorizado para coordinación.
 - `ADMIN_PASSWORD_HASH`: hash bcrypt, nunca la contraseña en texto plano.
 - `PUBLIC_BASE_URL`: URL HTTPS pública que recibirán el postulante y el recomendador en sus correos.

@@ -74,7 +74,8 @@ async function start() {
     store
   });
   const port = Number(env.PORT || env.APP_PORT || 3000);
-  app.listen(port, () => console.log(`TRM disponible en http://localhost:${port}`));
+  const host = env.HOST || undefined;
+  app.listen(port, host, () => console.log(`TRM disponible en http://${host || "localhost"}:${port}`));
 }
 
 start().catch((error) => {
