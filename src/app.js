@@ -325,11 +325,12 @@ export function createApp({ store, schoolCatalog, mailer, env = process.env }) {
   app.set("views", path.join(currentDirectory, "views"));
   if (env.TRUST_PROXY === "true") app.set("trust proxy", 1);
   const plainHttp = /^http:\/\//i.test(env.PUBLIC_BASE_URL || "");
-  app.use(
+  const securityHeaders = (secure) =>
     helmet({
+      strictTransportSecurity: secure,
       contentSecurityPolicy: {
         directives: {
-          upgradeInsecureRequests: plainHttp ? null : [],
+          upgradeInsecureRequests: secure ? [] : null,
           defaultSrc: ["'self'"],
           baseUri: ["'self'"],
           connectSrc: ["'self'", "https://www.google.com", "https://www.gstatic.com"],
@@ -368,7 +369,12 @@ export function createApp({ store, schoolCatalog, mailer, env = process.env }) {
           ]
         }
       }
-    })
+    });
+  const httpsHeaders = securityHeaders(true);
+  const httpHeaders = securityHeaders(false);
+  // Forzar HTTPS solo si la solicitud ya llegó por HTTPS; por HTTP rompería imágenes y enlaces.
+  app.use((request, response, next) =>
+    (request.secure ? httpsHeaders : httpHeaders)(request, response, next)
   );
   app.use((request, response, next) => {
     response.locals.demoMode = env.DEMO_MODE === "true";

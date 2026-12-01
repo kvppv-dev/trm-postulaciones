@@ -149,6 +149,17 @@ test("las rutas públicas de galería, contacto e ingreso no quedan en 404", asy
   assert.match(contact.text, /Déjanos tu consulta/);
 });
 
+test("por HTTP no se fuerza HTTPS en imágenes ni enlaces; por HTTPS sí", async () => {
+  const proxied = createApp({ store, schoolCatalog, mailer, env: { ...env, TRUST_PROXY: "true" } });
+  const plain = await request(proxied).get("/").set("X-Forwarded-Proto", "http");
+  assert.equal(plain.status, 200);
+  assert.doesNotMatch(plain.headers["content-security-policy"], /upgrade-insecure-requests/);
+  assert.equal(plain.headers["strict-transport-security"], undefined);
+
+  const secure = await request(proxied).get("/").set("X-Forwarded-Proto", "https");
+  assert.match(secure.headers["content-security-policy"], /upgrade-insecure-requests/);
+  assert.match(secure.headers["strict-transport-security"], /max-age=/);
+});
 test("el formulario de contacto valida y envía la consulta al correo TRM", async () => {
   const agent = request.agent(app);
   const page = await agent.get("/contactenos");
